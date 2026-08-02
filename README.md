@@ -4,7 +4,7 @@
 [![PHP 8.2](https://img.shields.io/badge/php-8.2-blue)](https://www.php.net/)
 [![PHP 8.3](https://img.shields.io/badge/php-8.3-blue)](https://www.php.net/)
 [![PHP 8.4](https://img.shields.io/badge/php-8.4-blue)](https://www.php.net/)
-[![Symfony 6.4|7.x](https://img.shields.io/badge/symfony-6.4%20%7C%207.x-purple)](https://symfony.com/)
+[![Symfony 6.4|7.x|8.x](https://img.shields.io/badge/symfony-6.4%20%7C%207.x%20%7C%208.x-purple)](https://symfony.com/)
 [![PHPStan Level 8](https://img.shields.io/badge/phpstan-level%208-brightgreen)](https://phpstan.org/)
 [![License MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
@@ -45,6 +45,14 @@ Visual tracing and debugging tool for Symfony Messenger. Track message flows, vi
 ![Steps table in Symfony Profiler with all message details](docs/images/profiler_steps.png)
 
 ## Installation & Configuration
+
+### Compatibility
+
+| Symfony | PHP |
+|---------|-----|
+| 6.4 | 8.2+ |
+| 7.x | 8.2+ |
+| 8.x | 8.4+ |
 
 ```bash
 composer require michallkanak/symfony-message-flow-visualizer
@@ -431,7 +439,7 @@ The graph visualization is implemented in vanilla JavaScript to minimize bundle 
 ## Requirements
 
 - PHP 8.2+
-- Symfony 6.4 or 7.x
+- Symfony 6.4, 7.x or 8.x
 - Symfony Messenger component
 
 ## License

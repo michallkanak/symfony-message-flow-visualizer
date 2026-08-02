@@ -210,10 +210,7 @@ class TraceMiddleware implements MiddlewareInterface
 
             if ($sentToAsync) {
                 // Message was sent to async transport, not handled yet
-                $senderAlias = $sentStamp->getSenderAlias();
-                if (null !== $senderAlias) {
-                    $step->setTransport($senderAlias);
-                }
+                $step->setTransport($sentStamp->getSenderAlias());
                 $step->setAsync(true);
             // Status stays as 'pending' - will be updated when worker processes it
             } else {
@@ -330,9 +327,9 @@ class TraceMiddleware implements MiddlewareInterface
     {
         // Try to determine what initiated this flow
         if (\PHP_SAPI === 'cli') {
-            global $argv;
+            $scriptName = $_SERVER['argv'][0] ?? null;
 
-            return 'cli:'.($argv[0] ?? 'unknown');
+            return 'cli:'.(\is_string($scriptName) ? $scriptName : 'unknown');
         }
 
         // HTTP request
