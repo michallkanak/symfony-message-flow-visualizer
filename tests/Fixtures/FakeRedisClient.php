@@ -39,45 +39,45 @@ class FakeRedisClient implements ClientInterface
         return 1;
     }
 
-    public function getProfile()
+    public function getProfile(): void
     {
         throw new LogicException('Not implemented');
     }
 
-    public function getOptions()
+    public function getOptions(): void
     {
         throw new LogicException('Not implemented');
     }
 
-    public function connect()
+    public function connect(): void
     {
     }
 
-    public function disconnect()
+    public function disconnect(): void
     {
     }
 
-    public function getConnection()
-    {
-        throw new LogicException('Not implemented');
-    }
-
-    public function createCommand($method, $arguments = [])
+    public function getConnection(): void
     {
         throw new LogicException('Not implemented');
     }
 
-    public function executeCommand(CommandInterface $command)
+    public function createCommand($method, $arguments = []): void
     {
         throw new LogicException('Not implemented');
     }
 
-    public function __call($commandID, $arguments)
+    public function executeCommand(CommandInterface $command): void
+    {
+        throw new LogicException('Not implemented');
+    }
+
+    public function __call($commandID, $arguments): void
     {
         throw new LogicException("Unexpected call: $commandID");
     }
 
-    public function getCommandFactory()
+    public function getCommandFactory(): void
     {
         throw new LogicException('Not implemented');
     }

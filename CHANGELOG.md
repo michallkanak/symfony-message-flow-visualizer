@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Beta]
 
+## [0.1.2] - 2026-08-02
+
+### Added
+
+- Support and CI coverage for Symfony 8.x on PHP 8.4+
+
 ## [0.1.1] - 2026-04-10
 
 ### Fixed
