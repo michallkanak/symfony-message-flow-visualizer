@@ -326,7 +326,37 @@ message_flow_visualizer:
         type: doctrine
 ```
 
-**2. Generate and run migrations:**
+**2. Ensure the bundle entities are mapped:**
+
+When the bundle is registered and Doctrine ORM uses `auto_mapping: true`, Doctrine
+detects the entities in `src/Entity` automatically and no additional mapping is
+required.
+
+If your application defines entity managers explicitly, `auto_mapping` is disabled
+by default. In that case, or when you need to assign the bundle entities to a
+specific entity manager, add an explicit mapping under that entity manager:
+
+```yaml
+# config/packages/doctrine.yaml
+doctrine:
+    orm:
+        entity_managers:
+            default:
+                mappings:
+                    MessageFlowVisualizer:
+                        type: attribute
+                        is_bundle: false
+                        dir: '%kernel.project_dir%/vendor/michallkanak/symfony-message-flow-visualizer/src/Entity'
+                        prefix: 'MichalKanak\MessageFlowVisualizerBundle\Entity'
+                        alias: MessageFlowVisualizer
+```
+
+Replace `default` with the entity manager used for the visualizer storage when
+necessary. Alternatively, you can enable `auto_mapping: true` for that entity
+manager. DoctrineBundle permits automatic bundle mapping for only one entity
+manager, so explicit mapping is recommended in multi-manager applications.
+
+**3. Generate and run migrations:**
 ```bash
 # Generate migration for bundle tables
 bin/console doctrine:migrations:diff
