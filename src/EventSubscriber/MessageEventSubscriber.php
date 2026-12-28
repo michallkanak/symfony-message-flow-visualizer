@@ -58,14 +58,9 @@ class MessageEventSubscriber implements EventSubscriberInterface
             return;
         }
 
-        // If we're inside an active handler, create parent-child relationship
+        // Record async dispatches made inside an active handler.
         $currentStep = $this->traceContext->getCurrentStep();
         if (null !== $currentStep) {
-            // Create a child stamp for the dispatched message
-            $childStamp = $traceStamp->createChild($currentStep->getId());
-
-            // Note: We can't modify the envelope here, the middleware should handle this
-            // This event is mainly for tracking that an async dispatch occurred
             $currentStep->setMetadata('dispatchedChildren', [
                 ...($currentStep->getMetadata()['dispatchedChildren'] ?? []),
                 [

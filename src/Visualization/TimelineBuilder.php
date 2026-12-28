@@ -83,7 +83,7 @@ class TimelineBuilder
     {
         $depthMap = [];
 
-        foreach ($spans as $index => &$span) {
+        foreach ($spans as &$span) {
             $parentId = $span['parentId'];
 
             if (null === $parentId) {
