@@ -4,6 +4,7 @@
 [![PHP 8.2](https://img.shields.io/badge/php-8.2-blue)](https://www.php.net/)
 [![PHP 8.3](https://img.shields.io/badge/php-8.3-blue)](https://www.php.net/)
 [![PHP 8.4](https://img.shields.io/badge/php-8.4-blue)](https://www.php.net/)
+[![PHP 8.5](https://img.shields.io/badge/php-8.5-blue)](https://www.php.net/)
 [![Symfony 6.4|7.x|8.x](https://img.shields.io/badge/symfony-6.4%20%7C%207.x%20%7C%208.x-purple)](https://symfony.com/)
 [![PHPStan Level 8](https://img.shields.io/badge/phpstan-level%208-brightgreen)](https://phpstan.org/)
 [![License MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
@@ -53,6 +54,8 @@ Visual tracing and debugging tool for Symfony Messenger. Track message flows, vi
 | 6.4 | 8.2+ |
 | 7.x | 8.2+ |
 | 8.x | 8.4+ |
+
+Use the latest patch of the Symfony branch your application runs. CI checks Symfony 6.4 and 7.x on PHP 8.2 and Symfony 8.x on PHP 8.4 and 8.5.
 
 ```bash
 composer require michallkanak/symfony-message-flow-visualizer
@@ -286,7 +289,7 @@ Fast, ephemeral storage with automatic TTL-based cleanup. Requires [predis/predi
 
 **1. Install Predis:**
 ```bash
-composer require predis/predis
+composer require "predis/predis:^3.8.2"
 ```
 
 **2. Configure bundle:**
@@ -475,6 +478,19 @@ The graph visualization is implemented in vanilla JavaScript to minimize bundle 
 ## License
 
 MIT License. See [LICENSE](LICENSE) for details.
+
+## Development
+
+Install the development dependencies and run the checks from the repository root.
+
+```bash
+composer update
+vendor/bin/phpunit
+vendor/bin/phpstan analyse src --level=8 --memory-limit=512M
+vendor/bin/php-cs-fixer fix --dry-run --diff
+```
+
+Composer selects PHPUnit 11.5 on PHP 8.2 and PHPUnit 12.5 on newer PHP versions.
 
 ## Contributing
 

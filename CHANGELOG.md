@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Beta]
 
+## [0.1.2] - 2026-12-28
+
+### Changed
+
+- Add a Symfony 8.x check on PHP 8.5.
+- Update development checks to PHPUnit 11.5/12.5, PHPStan 2.4 and PHP-CS-Fixer 3.95.
+- Test Redis storage with Predis 3.8.
+- Fix front unnecessary trims on important ids
+
 ## [0.1.2] - 2026-08-02
 
 ### Added

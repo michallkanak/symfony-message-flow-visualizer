@@ -1,6 +1,6 @@
 {% extends '@MessageFlowVisualizer/dashboard/base.html.twig' %}
 
-{% block title %}Flow Details - {{ flow.id[:8] }}{% endblock %}
+{% block title %}Flow Details - {{ flow.id }}{% endblock %}
 
 {% block extra_styles %}
     /* Flow specific styles */
@@ -9,6 +9,7 @@
     .info-item { }
     .info-label { font-size: 11px; color: #666; text-transform: uppercase; margin-bottom: 4px; letter-spacing: 0.5px; }
     .info-value { font-size: 16px; font-weight: 600; color: #1a1a2e; }
+    .flow-identifier { font-family: monospace; overflow-wrap: anywhere; }
     
     /* Graph */
     .graph-container { width: 100%; height: 500px; border: 1px solid #e0e0e0; border-radius: 4px; background: #fafafa; }
@@ -51,7 +52,7 @@
 {% block content %}
     <a href="{{ path('message_flow_index') }}" class="back-link">← Back to Flows</a>
     
-    <h2 style="margin-bottom: 20px; color: #1a1a2e;">Flow: <span style="font-family: monospace;">{{ flow.id[:8] }}...</span></h2>
+    <h2 style="margin-bottom: 20px; color: #1a1a2e;">Flow: <span class="flow-identifier">{{ flow.id }}</span></h2>
 
     <div class="flow-info">
         <div class="flow-info-grid">
@@ -65,7 +66,7 @@
             </div>
             <div class="info-item">
                 <div class="info-label">Trace ID</div>
-                <div class="info-value" style="font-family: monospace; font-size: 13px;">{{ flow.traceId[:16] }}...</div>
+                <div class="info-value flow-identifier" style="font-size: 13px;">{{ flow.traceId }}</div>
             </div>
             <div class="info-item">
                 <div class="info-label">Started At</div>

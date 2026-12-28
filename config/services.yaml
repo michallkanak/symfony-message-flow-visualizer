@@ -30,8 +30,6 @@ services:
         arguments:
             $enabled: '%message_flow_visualizer.enabled%'
             $dataCollector: '@MichalKanak\MessageFlowVisualizerBundle\DataCollector\MessageFlowDataCollector'
-        tags:
-            - { name: messenger.middleware }
 
     # Event Subscribers
     MichalKanak\MessageFlowVisualizerBundle\EventSubscriber\MessageEventSubscriber:

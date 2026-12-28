@@ -41,10 +41,9 @@ class DashboardController extends AbstractController
     {
         $limit = $request->query->getInt('limit', 20);
         $page = max(1, $request->query->getInt('page', 1));
-        $offset = ($page - 1) * $limit;
         $status = $request->query->get('status');
         $slowOnly = $request->query->getBoolean('slow_only', false);
-        $search = $request->query->get('search');
+        $search = $request->query->getString('search');
 
         $statusFilter = \is_string($status) && '' !== $status ? $status : null;
         $result = $this->storage->findRecentFlowRunsPaginated(
@@ -63,7 +62,7 @@ class DashboardController extends AbstractController
                 }
             }
 
-            if ('' != $search) {
+            if ('' !== $search) {
                 $matchFound = false;
                 if (str_contains(strtolower($flow->getInitiator() ?? ''), strtolower($search))) {
                     $matchFound = true;
@@ -124,8 +123,8 @@ class DashboardController extends AbstractController
     #[Route('/stats', name: 'stats', methods: ['GET'], priority: 10)]
     public function stats(Request $request): Response
     {
-        $fromStr = $request->query->get('from', '-1 day');
-        $toStr = $request->query->get('to', 'now');
+        $fromStr = $request->query->getString('from', '-1 day');
+        $toStr = $request->query->getString('to', 'now');
 
         try {
             $from = new DateTimeImmutable($fromStr);

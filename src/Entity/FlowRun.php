@@ -168,7 +168,6 @@ class FlowRun
             + (int) $this->startedAt->format('u') / 1000;
 
         foreach ($this->steps as $step) {
-            $stepEndMs = 0;
             $dispatchedAt = $step->getDispatchedAt();
             $stepStartMs = $dispatchedAt->getTimestamp() * 1000
                 + (int) $dispatchedAt->format('u') / 1000;
